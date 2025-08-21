@@ -1,62 +1,42 @@
 {
   "schema_version": "v0.2.0",
   "record_types": {
-    "todos": {
-      "name": "Todos",
-      "is_loadable": true,
+    "airtable_tables": {
+      "name": "Airtable Tables",
+      "is_loadable": false,
+      "description": "Dynamic metadata for Airtable tables - actual schemas created at runtime",
       "fields": {
-        "body": {
-          "name": "body",
-          "is_required": true,
-          "type": "rich_text"
-        },
-        "creator": {
-          "is_required": true,
-          "type": "reference",
-          "reference": {
-            "refers_to": {
-              "#record:users": {}
-            }
-          }
-        },
-        "owner": {
-          "is_required": true,
-          "type": "reference",
-          "reference": {
-            "refers_to": {
-              "#record:users": {}
-            }
-          }
-        },
-        "title": {
-          "name": "Title",
-          "is_required": true,
-          "type": "text",
-          "text": {
-            "min_length": 1
-          }
-        },
-        "item_url_field": {
-          "name": "Link to item",
-          "type": "text"
-        }
-      }
-    },
-    "users": {
-      "name": "Users",
-      "fields": {
-        "email": {
-          "name": "Email",
+        "table_id": {
+          "name": "Airtable Table ID",
           "is_required": true,
           "type": "text"
         },
-        "name": {
-          "name": "Name",
+        "table_name": {
+          "name": "Table Name",
           "is_required": true,
-          "type": "text",
-          "text": {
-            "min_length": 1
-          }
+          "type": "text"
+        },
+        "base_id": {
+          "name": "Airtable Base ID", 
+          "is_required": true,
+          "type": "text"
+        },
+        "devrev_object_type": {
+          "name": "DevRev Object Type",
+          "is_required": true,
+          "type": "text"
+        },
+        "field_count": {
+          "name": "Number of Fields",
+          "type": "number"
+        },
+        "last_sync": {
+          "name": "Last Sync Time",
+          "type": "timestamp"
+        },
+        "sync_status": {
+          "name": "Sync Status",
+          "type": "text"
         }
       }
     }

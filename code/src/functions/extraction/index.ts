@@ -2,21 +2,20 @@ import { AirdropEvent, EventType, spawn } from '@devrev/ts-adaas';
 
 import initialDomainMapping from '../external-system/initial_domain_mapping.json';
 
-// TODO: Replace with your state interface that will keep track of the
-// extraction progress. For example, the page number, the number of items
-// processed, if the extraction is completed, etc.
+// State interface for tracking Airtable extraction progress
 export interface ExtractorState {
-  todos: { completed: boolean };
-  users: { completed: boolean };
-  attachments: { completed: boolean };
+  airtable_tables: { completed: boolean };
+  airtable_table_metadata: { completed: boolean };
+  custom_objects_created: { completed: boolean };
+  data_sync: { completed: boolean };
 }
 
-// TODO: Replace with your initial state that will be passed to the worker.
-// This state will be used as a starting point for the extraction process.
+// Initial state for the Airtable extraction process
 export const initialExtractorState: ExtractorState = {
-  todos: { completed: false },
-  users: { completed: false },
-  attachments: { completed: false },
+  airtable_tables: { completed: false },
+  airtable_table_metadata: { completed: false },
+  custom_objects_created: { completed: false },
+  data_sync: { completed: false },
 };
 
 function getWorkerPerExtractionPhase(event: AirdropEvent) {

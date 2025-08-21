@@ -34,7 +34,7 @@ export const testRunner = async ({ functionName, fixturePath }: TestRunnerProps)
 
   const run = functionFactory[functionName];
 
-  const eventFixture = require(`../fixtures/${fixturePath}`);
+  const eventFixture = await import(`../fixtures/${fixturePath}`);
 
   if (env.parsed) {
     await run(addCredentials(eventFixture, env.parsed));

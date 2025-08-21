@@ -1,29 +1,15 @@
-import {
-  ExternalSystemAttachment,
-  ExternalSystemItemLoadingParams,
-  LoaderEventType,
-  processTask,
-} from '@devrev/ts-adaas';
-
-import { HttpClient } from '../../external-system/http-client';
+import { LoaderEventType, processTask } from '@devrev/ts-adaas';
 import { LoaderState } from '../index';
 
-// TODO: Replace with your create function that will be used to make API calls
-// to the external system to create a new attachment. Function must return
-// object with http stream or error depending on the response from the external system.
-async function createAttachment({ item, mappers, event }: ExternalSystemItemLoadingParams<ExternalSystemAttachment>) {
-  // TODO: Replace with your HTTP client that will be used to make API calls
-  // to the external system.
-  const httpClient = new HttpClient(event);
-  const createAttachmentResponse = await httpClient.createAttachment(item);
-  return createAttachmentResponse;
-}
-
+// Airtable connector is unidirectional (Airtable → DevRev only)
+// Attachment loading is not supported
 processTask<LoaderState>({
   task: async ({ adapter }) => {
-    const { reports, processed_files } = await adapter.loadAttachments({
-      create: createAttachment,
-    });
+    console.log('Airtable connector: Attachment loading not supported (unidirectional sync only)');
+
+    // Return empty results since we don't support loading attachments back to Airtable
+    const reports: never[] = [];
+    const processed_files: string[] = [];
 
     await adapter.emit(LoaderEventType.AttachmentLoadingDone, {
       reports,
@@ -32,8 +18,8 @@ processTask<LoaderState>({
   },
   onTimeout: async ({ adapter }) => {
     await adapter.emit(LoaderEventType.AttachmentLoadingProgress, {
-      reports: adapter.reports,
-      processed_files: adapter.processedFiles,
+      reports: [],
+      processed_files: [],
     });
   },
 });

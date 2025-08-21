@@ -1,66 +1,22 @@
-import {
-  axios,
-  axiosClient,
-  ExternalSystemAttachmentStreamingParams,
-  ExternalSystemAttachmentStreamingResponse,
-  ExtractorEventType,
-  processTask,
-  serializeAxiosError,
-} from '@devrev/ts-adaas';
+import { ExtractorEventType, processTask } from '@devrev/ts-adaas';
 
-// TODO: Replace with function for fetching attachment streams from the
-// external system. This function should return a stream of the attachment data.
-async function getFileStream({
-  item,
-}: ExternalSystemAttachmentStreamingParams): Promise<ExternalSystemAttachmentStreamingResponse> {
-  const { id, url } = item;
-
-  try {
-    const fileStreamResponse = await axiosClient.get(url, {
-      responseType: 'stream',
-      headers: {
-        'Accept-Encoding': 'identity',
-      },
-    });
-
-    return { httpStream: fileStreamResponse };
-  } catch (error) {
-    if (axios.isAxiosError(error)) {
-      console.warn(`Error while fetching attachment ${id} from URL.`, serializeAxiosError(error));
-      console.warn('Failed attachment metadata', item);
-    } else {
-      console.warn(`Error while fetching attachment ${id} from URL.`, error);
-      console.warn('Failed attachment metadata', item);
-    }
-
-    return {
-      error: {
-        message: `Failed to fetch attachment ${id} from URL.`,
-      },
-    };
-  }
-}
-
+// Airtable attachments are handled as text fields (URLs) in our field mapping
+// No separate attachment streaming is needed
 processTask({
   task: async ({ adapter }) => {
     try {
-      const response = await adapter.streamAttachments({
-        stream: getFileStream,
-      });
+      // For Airtable, attachments are converted to text fields containing URLs
+      // during the data extraction phase, so no additional processing is needed
+      console.log('Airtable attachment processing: Attachments handled as text fields during data extraction');
 
-      if (response?.delay) {
-        await adapter.emit(ExtractorEventType.ExtractionAttachmentsDelay, {
-          delay: response.delay,
-        });
-      } else if (response?.error) {
-        await adapter.emit(ExtractorEventType.ExtractionAttachmentsError, {
-          error: response.error,
-        });
-      } else {
-        await adapter.emit(ExtractorEventType.ExtractionAttachmentsDone);
-      }
+      await adapter.emit(ExtractorEventType.ExtractionAttachmentsDone);
     } catch (error) {
-      console.error('An error occured while processing a task.', error);
+      console.error('Error in Airtable attachment processing:', error);
+      await adapter.emit(ExtractorEventType.ExtractionAttachmentsError, {
+        error: {
+          message: error instanceof Error ? error.message : 'Failed to process attachments',
+        },
+      });
     }
   },
   onTimeout: async ({ adapter }) => {

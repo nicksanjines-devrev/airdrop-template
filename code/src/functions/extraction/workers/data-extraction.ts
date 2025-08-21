@@ -1,49 +1,29 @@
-import { ExtractorEventType, processTask } from '@devrev/ts-adaas';
+import { ExtractorEventType, processTask, NormalizedItem } from '@devrev/ts-adaas';
 
-import { normalizeAttachment, normalizeTodo, normalizeUser } from '../../external-system/data-normalization';
-import { HttpClient } from '../../external-system/http-client';
+import { AirtableSyncService, SyncConfiguration } from '../../external-system/airtable-sync-service';
 import { ExtractorState } from '../index';
 
-// TODO: Replace with actual repos that will be used to store the
-// data extracted from the external system. For example, you might want to
-// create repos for todos, users, and attachments. Also replace and modify
-// the normalization functions which are used to normalize the data.
-const repos = [
-  {
-    itemType: 'todos',
-    normalize: normalizeTodo,
-  },
-  {
-    itemType: 'users',
-    normalize: normalizeUser,
-  },
-  {
-    itemType: 'attachments',
-    normalize: normalizeAttachment,
-  },
-];
-
-// TODO: Replace with item types you want to extract from the external system.
-// Also replace the extract functions with the actual functions that will be
-// used to extract the data. You can use this to easier iterate over the item
-// types and extract them.
-interface ItemTypeToExtract {
-  name: 'todos' | 'users' | 'attachments';
-  extractFunction: (client: HttpClient) => Promise<any[]>;
+// Normalize Airtable table configuration for storage
+function normalizeAirtableTable(tableConfig: any): NormalizedItem {
+  return {
+    id: tableConfig.tableId,
+    created_date: new Date().toISOString(),
+    modified_date: new Date().toISOString(),
+    data: {
+      table_id: tableConfig.tableId,
+      table_name: tableConfig.tableName,
+      base_id: tableConfig.baseId,
+      devrev_object_type: tableConfig.devrevObjectType,
+      sync_status: tableConfig.syncStatus || 'configured',
+      last_sync: tableConfig.lastSyncTime || null,
+    },
+  };
 }
 
-const itemTypesToExtract: ItemTypeToExtract[] = [
+const repos = [
   {
-    name: 'todos',
-    extractFunction: (client: HttpClient) => client.getTodos(),
-  },
-  {
-    name: 'users',
-    extractFunction: (client: HttpClient) => client.getUsers(),
-  },
-  {
-    name: 'attachments',
-    extractFunction: (client: HttpClient) => client.getAttachments(),
+    itemType: 'airtable_tables',
+    normalize: normalizeAirtableTable,
   },
 ];
 
@@ -51,20 +31,105 @@ processTask<ExtractorState>({
   task: async ({ adapter }) => {
     adapter.initializeRepos(repos);
 
-    // TODO: Replace with HTTP client that will be used to make API calls
-    // to the external system.
-    const httpClient = new HttpClient(adapter.event);
+    try {
+      // Initialize Airtable sync service
+      const syncService = new AirtableSyncService(adapter.event);
 
-    // TODO: Replace with your implementation to extract data from the external
-    // system. This is just an example how you can iterate over the item types,
-    // extract them, push them to the repo, and save the state.
-    for (const itemTypeToExtract of itemTypesToExtract) {
-      const items = await itemTypeToExtract.extractFunction(httpClient);
-      await adapter.getRepo(itemTypeToExtract.name)?.push(items);
-      adapter.state[itemTypeToExtract.name].completed = true;
+      // Get the selected table from event context
+      const eventContext = adapter.event.payload.event_context;
+      const selectedSyncUnitId = eventContext?.external_sync_unit_id || eventContext?.external_sync_unit;
+      const selectedSyncUnitName = eventContext?.external_sync_unit_name || 'Unknown Table';
+
+      if (!selectedSyncUnitId) {
+        console.log('No table selected for data extraction');
+        await adapter.emit(ExtractorEventType.ExtractionDataDone);
+        return;
+      }
+
+      // Parse the sync unit ID to get base and table IDs (format: baseId_tableId)
+      const [baseId, tableId] = selectedSyncUnitId.split('_');
+
+      if (!baseId || !tableId) {
+        console.error(`Invalid sync unit ID format: ${selectedSyncUnitId}`);
+        await adapter.emit(ExtractorEventType.ExtractionDataError, {
+          error: {
+            message: `Invalid table selection format: ${selectedSyncUnitId}`,
+          },
+        });
+        return;
+      }
+
+      console.log(
+        `Creating DevRev custom object for selected table: ${selectedSyncUnitName} (${tableId}) in base ${baseId}`
+      );
+
+      // Get table info to get the proper DevRev object name and details
+      console.log(`📋 [Data Extraction] Fetching table details for baseId: ${baseId}, tableId: ${tableId}`);
+      
+      const tables = await syncService.discoverTablesInBase(baseId);
+      const selectedTable = tables.find((table: any) => table.id === tableId);
+
+      if (!selectedTable) {
+        console.error(`❌ Table ${tableId} not found in base ${baseId}. Available tables:`, tables.map(t => ({ id: t.id, name: t.name })));
+        throw new Error(`Table ${tableId} not found in base ${baseId}`);
+      }
+
+      console.log(`✅ Found selected table: ${selectedTable.name} with suggested object name: ${selectedTable.suggestedObjectName}`);
+
+      // Get base name - we need to fetch it since table doesn't include base name
+      const bases = await syncService.discoverBases();
+      const selectedBase = bases.find((base) => base.id === baseId);
+      const baseName = selectedBase?.name || 'Unknown Base';
+      
+      console.log(`📋 Base name resolved: ${baseName}`);
+
+      const syncConfig: SyncConfiguration = {
+        baseId: baseId,
+        baseName: baseName,
+        selectedTables: [
+          {
+            tableId: tableId,
+            tableName: selectedTable.name,
+            devrevObjectType: selectedTable.suggestedObjectName,
+            isEnabled: true,
+          },
+        ],
+      };
+
+      console.log(`Creating DevRev custom object for table: ${selectedTable.name}`);
+
+      // Create custom objects for all selected tables
+      const result = await syncService.createCustomObjectsForTables(syncConfig);
+
+      if (!result.success) {
+        console.error(`Failed to create custom object for table ${selectedTable.name}:`, result.errors);
+      }
+
+      // Store table configurations in the repo
+      const tableConfigs = syncConfig.selectedTables.map((table) => ({
+        ...table,
+        baseId: syncConfig.baseId,
+        baseName: syncConfig.baseName,
+        syncStatus: result.tableResults.find((r) => r.tableId === table.tableId)?.success ? 'ready' : 'failed',
+      }));
+
+      await adapter.getRepo('airtable_tables')?.push(tableConfigs);
+
+      // Update state
+      if (adapter.state.airtable_tables) {
+        adapter.state.airtable_tables.completed = true;
+      }
+
+      console.log(`✅ Data extraction phase completed. Custom object created for table: ${selectedTable.name}`);
+      await adapter.emit(ExtractorEventType.ExtractionDataDone);
+    } catch (error) {
+      console.error('Failed to extract Airtable data:', error);
+      await adapter.emit(ExtractorEventType.ExtractionDataError, {
+        error: {
+          message: error instanceof Error ? error.message : 'Failed to extract Airtable data',
+        },
+      });
     }
-
-    await adapter.emit(ExtractorEventType.ExtractionDataDone);
   },
   onTimeout: async ({ adapter }) => {
     await adapter.emit(ExtractorEventType.ExtractionDataProgress);

@@ -2,10 +2,10 @@
   {
     "payload": {
       "connection_data": {
-        "org_id": "source",
-        "org_name": "Source System Inc",
-        "key": "",
-        "key_type": "basic"
+        "org_id": "airtable",
+        "org_name": "Airtable Inc",
+        "key": "patABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890",
+        "key_type": "pat"
       },
       "event_context": {
         "callback_url": "https://api.devrev.ai/internal/airdrop.external-extractor.message",
@@ -13,11 +13,11 @@
         "dev_org_id": "DEV-1",
         "dev_user": "DEVU-1",
         "dev_user_id": "DEVU-1",
-        "external_system": "devrev",
+        "external_system": "airtable",
         "external_system_type": "ADaaS",
-        "import_slug": "adaas-import-slug",
+        "import_slug": "airdrop-airtable-snap-in",
         "mode": "INITIAL",
-        "snap_in_slug": "adaas-worker-1719331413",
+        "snap_in_slug": "airdrop-airtable-snap-in",
         "sync_run": "553fa619-62bd-4275-a6ff-acc7f5a2bb62",
         "sync_run_id": "553fa619-62bd-4275-a6ff-acc7f5a2bb62",
         "sync_tier": "",
@@ -28,7 +28,7 @@
     },
     "context": {
       "secrets": {
-        "service_account_token": ""
+        "service_account_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFpcnRhYmxlIEJvdCIsImlhdCI6MTUxNjIzOTAyMn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
       },
       "service_account_id": "don:identity:dvrv-us-1:devo/1:svcacc/9",
       "dev_oid": "don:identity:dvrv-us-1:devo/1",
@@ -56,10 +56,10 @@
   {
     "payload": {
       "connection_data": {
-        "org_id": "source",
-        "org_name": "Source System Inc",
-        "key": "",
-        "key_type": "basic"
+        "org_id": "airtable",
+        "org_name": "Airtable Inc",
+        "key": "patABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890",
+        "key_type": "pat"
       },
       "event_context": {
         "callback_url": "https://api.devrev.ai/internal/airdrop.external-extractor.message",
@@ -67,14 +67,14 @@
         "dev_org_id": "DEV-1",
         "dev_user": "DEVU-1",
         "dev_user_id": "DEVU-1",
-        "external_sync_unit": "devrev",
-        "external_sync_unit_id": "devrev",
-        "external_sync_unit_name": "devrev",
-        "external_system": "devrev",
+        "external_sync_unit": "appABCDEFGHIJKLMN",
+        "external_sync_unit_id": "appABCDEFGHIJKLMN",
+        "external_sync_unit_name": "Customer Database",
+        "external_system": "airtable",
         "external_system_type": "ADaaS",
-        "import_slug": "adaas-import-slug",
+        "import_slug": "airdrop-airtable-snap-in",
         "mode": "INITIAL",
-        "snap_in_slug": "adaas-worker-1719331413",
+        "snap_in_slug": "airdrop-airtable-snap-in",
         "sync_run": "ed063300-3a0c-4321-bec6-0d24e651735a",
         "sync_run_id": "ed063300-3a0c-4321-bec6-0d24e651735a",
         "sync_tier": "sync_tier_2",
@@ -87,7 +87,7 @@
     },
     "context": {
       "secrets": {
-        "service_account_token": ""
+        "service_account_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFpcnRhYmxlIEJvdCIsImlhdCI6MTUxNjIzOTAyMn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
       },
       "service_account_id": "don:identity:dvrv-us-1:devo/1:svcacc/9",
       "dev_oid": "don:identity:dvrv-us-1:devo/1",
@@ -115,10 +115,10 @@
   {
     "payload": {
       "connection_data": {
-        "org_id": "source",
-        "org_name": "Source System Inc",
-        "key": "",
-        "key_type": "basic"
+        "org_id": "airtable",
+        "org_name": "Airtable Inc",
+        "key": "patABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890",
+        "key_type": "pat"
       },
       "event_context": {
         "callback_url": "https://api.devrev.ai/internal/airdrop.external-extractor.message",
@@ -126,14 +126,14 @@
         "dev_org_id": "DEV-1",
         "dev_user": "DEVU-1",
         "dev_user_id": "DEVU-1",
-        "external_sync_unit": "devrev",
-        "external_sync_unit_id": "devrev",
-        "external_sync_unit_name": "devrev",
-        "external_system": "devrev",
+        "external_sync_unit": "appABCDEFGHIJKLMN",
+        "external_sync_unit_id": "appABCDEFGHIJKLMN",
+        "external_sync_unit_name": "Customer Database",
+        "external_system": "airtable",
         "external_system_type": "ADaaS",
-        "import_slug": "adaas-import-slug",
+        "import_slug": "airdrop-airtable-snap-in",
         "mode": "INITIAL",
-        "snap_in_slug": "adaas-worker-1719331413",
+        "snap_in_slug": "airdrop-airtable-snap-in",
         "sync_run": "ed063300-3a0c-4321-bec6-0d24e651735a",
         "sync_run_id": "ed063300-3a0c-4321-bec6-0d24e651735a",
         "sync_tier": "sync_tier_2",
@@ -145,40 +145,21 @@
       "event_type": "EXTRACTION_DATA_START",
       "extractor_state": {
         "state": {
-          "domain_objects": {
-            "agents": {
-              "complete": false
-            },
-            "companies": {
-              "complete": false
-            },
-            "contacts": {
-              "complete": false
-            },
-            "conversations": {
-              "complete": false
-            },
-            "tickets": {
-              "complete": false
-            }
+          "airtable_tables": {
+            "complete": false
           },
-          "metadata_objects": {
-            "company_fields": {
-              "complete": true
-            },
-            "contact_fields": {
-              "complete": true
-            },
-            "ticket_fields": {
-              "complete": true
-            }
+          "custom_objects_created": {
+            "complete": false
+          },
+          "data_sync": {
+            "complete": false
           }
         }
       }
     },
     "context": {
       "secrets": {
-        "service_account_token": ""
+        "service_account_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFpcnRhYmxlIEJvdCIsImlhdCI6MTUxNjIzOTAyMn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
       },
       "service_account_id": "don:identity:dvrv-us-1:devo/1:svcacc/9",
       "dev_oid": "don:identity:dvrv-us-1:devo/1",
@@ -206,10 +187,10 @@
   {
     "payload": {
       "connection_data": {
-        "org_id": "source",
-        "org_name": "Source System Inc",
-        "key": "",
-        "key_type": "basic"
+        "org_id": "airtable",
+        "org_name": "Airtable Inc",
+        "key": "patABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890",
+        "key_type": "pat"
       },
       "event_context": {
         "callback_url": "https://api.devrev.ai/internal/airdrop.external-extractor.message",
@@ -217,14 +198,14 @@
         "dev_org_id": "DEV-1",
         "dev_user": "DEVU-1",
         "dev_user_id": "DEVU-1",
-        "external_sync_unit": "devrev",
-        "external_sync_unit_id": "devrev",
-        "external_sync_unit_name": "devrev",
-        "external_system": "devrev",
+        "external_sync_unit": "appABCDEFGHIJKLMN",
+        "external_sync_unit_id": "appABCDEFGHIJKLMN",
+        "external_sync_unit_name": "Customer Database",
+        "external_system": "airtable",
         "external_system_type": "ADaaS",
-        "import_slug": "adaas-import-slug",
+        "import_slug": "airdrop-airtable-snap-in",
         "mode": "INITIAL",
-        "snap_in_slug": "adaas-worker-1719331413",
+        "snap_in_slug": "airdrop-airtable-snap-in",
         "sync_run": "ed063300-3a0c-4321-bec6-0d24e651735a",
         "sync_run_id": "ed063300-3a0c-4321-bec6-0d24e651735a",
         "sync_tier": "sync_tier_2",
@@ -236,52 +217,26 @@
       "event_type": "EXTRACTION_DATA_CONTINUE",
       "extractor_state": {
         "state": {
-          "domain_objects": {
-            "agents": {
-              "complete": true,
-              "page": 2
-            },
-            "companies": {
-              "complete": true,
-              "page": 9
-            },
-            "contacts": {
-              "complete": true,
-              "page": 7
-            },
-            "conversations": {
-              "complete": false,
-              "extractionMetadata": {
-                "page": 1,
-                "ticket_id": 399
-              },
-              "page": 2
-            },
-            "tickets": {
-              "complete": true,
-              "extractedItems": [
-                399, 398, 396, 372, 353, 342, 339, 330, 325, 322, 321, 308, 300, 294, 118, 116, 114, 105, 98, 95, 87
-              ],
-              "page": 2
-            }
+          "airtable_tables": {
+            "complete": true,
+            "synced_tables": ["tblCustomers", "tblProjects"]
           },
-          "metadata_objects": {
-            "company_fields": {
-              "complete": true
-            },
-            "contact_fields": {
-              "complete": true
-            },
-            "ticket_fields": {
-              "complete": true
-            }
+          "custom_objects_created": {
+            "complete": true,
+            "created_types": ["AT_Custmrs", "AT_Projcts"]
+          },
+          "data_sync": {
+            "complete": false,
+            "current_table": "tblCustomers",
+            "records_processed": 150,
+            "last_sync_time": "2024-01-15T10:30:00.000Z"
           }
         }
       }
     },
     "context": {
       "secrets": {
-        "service_account_token": ""
+        "service_account_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFpcnRhYmxlIEJvdCIsImlhdCI6MTUxNjIzOTAyMn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
       },
       "service_account_id": "don:identity:dvrv-us-1:devo/1:svcacc/9",
       "dev_oid": "don:identity:dvrv-us-1:devo/1",
@@ -309,10 +264,10 @@
   {
     "payload": {
       "connection_data": {
-        "org_id": "source",
-        "org_name": "Source System Inc",
-        "key": "",
-        "key_type": "basic"
+        "org_id": "airtable",
+        "org_name": "Airtable Inc",
+        "key": "patABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890",
+        "key_type": "pat"
       },
       "event_context": {
         "callback_url": "https://api.devrev.ai/internal/airdrop.external-extractor.message",
@@ -320,14 +275,14 @@
         "dev_org_id": "DEV-1",
         "dev_user": "DEVU-1",
         "dev_user_id": "DEVU-1",
-        "external_sync_unit": "devrev",
-        "external_sync_unit_id": "devrev",
-        "external_sync_unit_name": "devrev",
-        "external_system": "devrev",
+        "external_sync_unit": "appABCDEFGHIJKLMN",
+        "external_sync_unit_id": "appABCDEFGHIJKLMN",
+        "external_sync_unit_name": "Customer Database",
+        "external_system": "airtable",
         "external_system_type": "ADaaS",
-        "import_slug": "adaas-import-slug",
+        "import_slug": "airdrop-airtable-snap-in",
         "mode": "INITIAL",
-        "snap_in_slug": "adaas-worker-1719331413",
+        "snap_in_slug": "airdrop-airtable-snap-in",
         "sync_run": "ed063300-3a0c-4321-bec6-0d24e651735a",
         "sync_run_id": "ed063300-3a0c-4321-bec6-0d24e651735a",
         "sync_tier": "sync_tier_2",
@@ -339,96 +294,35 @@
       "event_type": "EXTRACTION_ATTACHMENTS_START",
       "extractor_state": {
         "state": {
-          "domain_objects": {
-            "agents": {
-              "complete": true,
-              "page": 2
-            },
-            "companies": {
-              "complete": true,
-              "page": 9
-            },
-            "contacts": {
-              "complete": true,
-              "page": 7
-            },
-            "conversations": {
-              "complete": true,
-              "extractionMetadata": {},
-              "page": 1
-            },
-            "tickets": {
-              "complete": true,
-              "extractedItems": [],
-              "page": 2
-            }
+          "airtable_tables": {
+            "complete": true,
+            "synced_tables": ["tblCustomers", "tblProjects"]
           },
-          "metadata_objects": {
-            "company_fields": {
-              "complete": true
-            },
-            "contact_fields": {
-              "complete": true
-            },
-            "ticket_fields": {
-              "complete": true
-            }
+          "custom_objects_created": {
+            "complete": true,
+            "created_types": ["AT_Custmrs", "AT_Projcts"]
+          },
+          "data_sync": {
+            "complete": true,
+            "records_processed": 275,
+            "last_sync_time": "2024-01-15T11:45:00.000Z"
           }
         }
       }
     },
     "context": {
       "secrets": {
-        "service_account_token": ""
+        "service_account_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFpcnRhYmxlIEJvdCIsImlhdCI6MTUxNjIzOTAyMn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
       },
       "service_account_id": "don:identity:dvrv-us-1:devo/1:svcacc/9",
       "dev_oid": "don:identity:dvrv-us-1:devo/1",
       "source_id": "",
-      "snap_in_id": "don:integration:dvrv-us-1:devo/1:snap_in/12345",
+      "snap_in_id": "don:integration:dvrv-us-1:snap_in/12345",
       "snap_in_version_id": ""
     },
     "execution_metadata": {
       "function_name": "extraction",
       "request_id": "",
-      "devrev_endpoint": "https://api.devrev.ai"
-    },
-    "input_data": {
-      "global_values": {
-        "updated_since": "Last Month"
-      },
-      "event_sources": {},
-      "keyrings": null,
-      "resources": {
-        "keyrings": {},
-        "tags": {}
-      }
-    }
-  },
-  {
-    "context": {
-      "secrets": {
-        "service_account_token": ""
-      }
-    },
-    "payload": {
-      "event_type": "EXTRACTION_ATTACHMENTS_CONTINUE",
-      "event_context": {
-        "callback_url": "https://api.devrev.ai/internal/airdrop.external-extractor.message",
-        "dev_org_id": "DEV-1",
-        "dev_user_id": "DEVU-1",
-        "mode": "IMPORT",
-        "external_sync_unit_id": "devrev",
-        "external_system_id": "devrev",
-        "uuid": "d1463345-6664-405e-acbe-cb5bdd10d5ec"
-      },
-      "connection_data": {
-        "org_id": "source",
-        "org_name": "Source System Inc",
-        "key": "",
-        "key_type": "basic"
-      }
-    },
-    "execution_metadata": {
       "devrev_endpoint": "https://api.devrev.ai"
     },
     "input_data": {

@@ -1,20 +1,19 @@
 /*
  * Copyright (c) 2024 DevRev Inc. All rights reserved.
-
-Disclaimer:
-The code provided herein is intended solely for testing purposes.
-Under no circumstances should it be utilized in a production environment. Use of
-this code in live systems, production environments, or any situation where
-reliability and stability are critical is strongly discouraged. The code is
-provided as-is, without any warranties or guarantees of any kind, and the user
-assumes all risks associated with its use. It is the responsibility of the user 
-to ensure that proper testing and validation procedures are carried out before 
-deploying any code into production environments.
-*/
+ *
+ * Disclaimer:
+ * The code provided herein is intended solely for testing purposes.
+ * Under no circumstances should it be utilized in a production environment. Use of
+ * this code in live systems, production environments, or any situation where
+ * reliability and stability are critical is strongly discouraged. The code is
+ * provided as-is, without any warranties or guarantees of any kind, and the user
+ * assumes all risks associated with its use. It is the responsibility of the user 
+ * to ensure that proper testing and validation procedures are carried out before 
+ * deploying any code into production environments.
+ */
 
 import bodyParser from 'body-parser';
-import express, { Express, Handler, Request, Response } from 'express';
-
+import express, { Express, Request, Response } from 'express';
 import process from 'process';
 import { functionFactory, FunctionFactoryType } from '../src/function-factory';
 import { HTTPClient, HttpRequest } from './http_client';
@@ -31,17 +30,6 @@ import {
   SnapInsSystemUpdateRequestStatus,
   SnapInsSystemUpdateResponse,
 } from './types';
-
-
-import {
-  Context as SnapInContext,
-  ExecuteOperationResult,
-  ExecuteOperationResult_SerializationFormat,
-  ExecutionMetadata,
-  FunctionExecutionError,
-  FunctionInput,
-  OperationOutput,
-} from '@devrev/typescript-sdk/dist/snap-ins';
 
 const app: Express = express();
 app.use(bodyParser.json(), bodyParser.urlencoded({ extended: false }));
@@ -112,7 +100,7 @@ async function handleEvent(events: any[], isAsync: boolean, resp: Response) {
 
   for (let event of events) {
     let result;
-    const functionName: FunctionFactoryType = event.execution_metadata.function_name as FunctionFactoryType;
+    const functionName: FunctionFactoryType = event.execution_metadata?.function_name as FunctionFactoryType;
     if (functionName === undefined) {
       error = {
         err_type: RuntimeErrorType.FunctionNameNotProvided,
@@ -168,26 +156,26 @@ async function postRun(event: any, handlerError: HandlerError, result: any) {
   console.debug('Function execution complete');
   // Check if the function was invoked by an operation.
   if (isInvokedFromOperation(event)) {
-    return handleOperationInvocationResult(event, handlerError, result);
+    return result; // For ADaaS connectors, return result directly
   }
   if (isActivateHook(event)) {
     handleActivateHookResult(event, handlerError, result);
   } else if (isDeactivateHook(event)) {
     handleDeactivateHookResult(event, handlerError, result);
   }
-  return undefined
+  return undefined;
 }
 
 function isActivateHook(event: any): boolean {
-  return event.execution_metadata.event_type === 'hook:snap_in_activate';
+  return event.execution_metadata?.event_type === 'hook:snap_in_activate';
 }
 
 function isDeactivateHook(event: any): boolean {
-  return event.execution_metadata.event_type === 'hook:snap_in_deactivate';
+  return event.execution_metadata?.event_type === 'hook:snap_in_deactivate';
 }
 
 function isInvokedFromOperation(event: any): boolean {
-  return event.execution_metadata.operation_slug !== undefined;
+  return event.execution_metadata?.operation_slug !== undefined;
 }
 
 function handleActivateHookResult(event: any, handlerError: HandlerError, result: any) {
@@ -213,14 +201,14 @@ function handleDeactivateHookResult(event: any, handlerError: HandlerError, resu
   };
   let res = getDeactivateHookResult(result);
   update_req.inputs_values = res.inputs_values;
-  if (event.payload.force_deactivate) {
+  if (event.payload?.force_deactivate) {
     console.debug('Snap-in is being force deactivated, errors ignored');
   }
-  if ((handlerError !== undefined || res?.status === 'error') && !event.payload.force_deactivate) {
+  if ((handlerError !== undefined || res?.status === 'error') && !event.payload?.force_deactivate) {
     console.debug('Setting snap-in status to error');
     update_req.status = SnapInsSystemUpdateRequestStatus.Error;
   } else {
-    if (event.payload.is_deletion) {
+    if (event.payload?.is_deletion) {
       console.debug('Marking snap-in to be deleted');
       (update_req as SnapInsSystemUpdateRequestInactive).is_deletion = true;
     } else {
@@ -286,79 +274,3 @@ function getDeactivateHookResult(input: any): DeactivateHookResult {
   return res;
 }
 
-async function handleOperationInvocationResult(
-  event: any,
-  handlerError: HandlerError,
-  result: any,
-): Promise<ExecuteOperationResult> {
-  if (result === undefined) {
-    result = generateOperationOutputFromError(handlerError);
-  }
-
-  const operationMethod = getOperationExecutionOperationMethod(event) || '';
-  if (operationMethod === 'OperationMethod_NameEnumSchemaHandler') {
-    return createExecuteOperationResult(result, ExecuteOperationResult_SerializationFormat.JSON);
-  }
-
-  return createExecuteOperationResult(result, ExecuteOperationResult_SerializationFormat.Proto);
-}
-
-function generateOperationOutputFromError(handlerError: HandlerError): OperationOutput {
-  const errorDetails: FailedExecutionError = {
-    source: FailedExecutionErrorSource.DeveloperFunction,
-    error:
-      handlerError instanceof FunctionExecutionError
-        ? handlerError
-        : new FunctionExecutionError((handlerError as unknown as Error)?.message, false),
-  };
-
-  return OperationOutput.fromJSON({ error: errorDetails }) as OperationOutput;
-}
-
-
-export enum FailedExecutionErrorSource {
-  // Source of the error not known.
-  Unknown = 'unknown',
-  // Error is returned from the developer in the function.
-  DeveloperFunction = 'developer_function',
-  // Error is returned from the platform.
-  Platform = 'platform',
-}
-
-export type FailedExecutionError = {
-  source: FailedExecutionErrorSource;
-  error: FunctionExecutionError;
-};
-
-function createExecuteOperationResult(
-  responseData: any,
-  format: ExecuteOperationResult_SerializationFormat,
-): ExecuteOperationResult {
-  let data: string;
-
-  try {
-    switch (format) {
-      case ExecuteOperationResult_SerializationFormat.Proto:
-        const uint8array: Uint8Array = OperationOutput.encode(responseData).finish();
-        data = Buffer.from(uint8array).toString('base64');
-        break;
-      case ExecuteOperationResult_SerializationFormat.JSON:
-        data = Buffer.from(JSON.stringify(responseData)).toString('base64');
-        break;
-      default:
-        throw new Error(`Unsupported serialization format: ${format}`);
-    }
-  } catch (error) {
-    console.error('Error creating operation result:', error);
-    throw new Error('Failed to create operation result');
-  }
-
-  return {
-    serialization_format: format,
-    data: data,
-  } as ExecuteOperationResult;
-}
-
-function getOperationExecutionOperationMethod(event: any): string | undefined {
-  return event.execution_metadata.operation_method;
-}

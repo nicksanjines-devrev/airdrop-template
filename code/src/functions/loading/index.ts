@@ -4,7 +4,10 @@ import initialDomainMapping from '../external-system/initial_domain_mapping.json
 
 // TODO: If needed, you can replace this with state interface that will keep
 // track of the loading progress.
-export interface LoaderState {}
+export interface LoaderState {
+  // Empty interface for now - unidirectional sync from Airtable to DevRev
+  placeholder?: string;
+}
 
 // TODO: Replace with your initial state that will be passed to the worker.
 // This state will be used as a starting point for the loading process.
